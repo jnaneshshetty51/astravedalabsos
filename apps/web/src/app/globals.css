@@ -1,0 +1,198 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* ── Core palette ── */
+    --background: 0 0% 98.5%;
+    --foreground: 240 10% 8%;
+    --card: 0 0% 100%;
+    --card-foreground: 240 10% 8%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 10% 8%;
+
+    /* Purple brand */
+    --primary: 258 90% 60%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 240 5% 96%;
+    --secondary-foreground: 240 10% 20%;
+
+    --muted: 240 5% 95%;
+    --muted-foreground: 240 4% 52%;
+
+    --accent: 258 90% 97%;
+    --accent-foreground: 258 90% 40%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 240 6% 90%;
+    --input: 240 6% 90%;
+    --ring: 258 90% 60%;
+    --radius: 0.5rem;
+
+    /* ── Sidebar (Notion-style light) ── */
+    --sidebar-background: 240 5% 96.5%;
+    --sidebar-foreground: 240 10% 20%;
+    --sidebar-primary: 258 90% 60%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 6% 91%;
+    --sidebar-accent-foreground: 240 10% 10%;
+    --sidebar-border: 240 6% 91%;
+    --sidebar-ring: 258 90% 60%;
+
+    /* ── Status colors ── */
+    --success: 142 72% 29%;
+    --success-bg: 142 76% 96%;
+    --warning: 38 92% 50%;
+    --warning-bg: 38 100% 96%;
+    --info: 213 93% 50%;
+    --info-bg: 213 100% 96%;
+    --danger: 0 84% 60%;
+    --danger-bg: 0 100% 97%;
+  }
+
+  .dark {
+    --background: 228 15% 7%;
+    --foreground: 210 20% 94%;
+    --card: 228 14% 9%;
+    --card-foreground: 210 20% 94%;
+    --popover: 228 14% 9%;
+    --popover-foreground: 210 20% 94%;
+    --primary: 258 80% 65%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 228 12% 14%;
+    --secondary-foreground: 210 20% 94%;
+    --muted: 228 12% 14%;
+    --muted-foreground: 217 10% 56%;
+    --accent: 258 40% 16%;
+    --accent-foreground: 258 80% 75%;
+    --destructive: 0 60% 42%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 228 12% 17%;
+    --input: 228 12% 17%;
+    --ring: 258 80% 65%;
+
+    --sidebar-background: 228 16% 6%;
+    --sidebar-foreground: 210 15% 85%;
+    --sidebar-primary: 258 80% 65%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 228 14% 11%;
+    --sidebar-accent-foreground: 210 15% 90%;
+    --sidebar-border: 228 14% 12%;
+    --sidebar-ring: 258 80% 65%;
+  }
+}
+
+@layer base {
+  * { @apply border-border; }
+  html { scroll-behavior: smooth; }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "rlig" 1, "calt" 1, "ss01" 1;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+/* ─── Scrollbars ─────────────────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { @apply rounded-full bg-border hover:bg-muted-foreground/30; }
+.scrollbar-hide::-webkit-scrollbar { display: none; }
+.scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* ─── Animations ─────────────────────────────────────────────────────────── */
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes scale-in {
+  from { opacity: 0; transform: scale(0.97); }
+  to   { opacity: 1; transform: scale(1); }
+}
+@keyframes slide-in-right {
+  from { opacity: 0; transform: translateX(10px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.animate-fade-up    { animation: fade-up 0.3s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.animate-fade-in    { animation: fade-in 0.25s ease both; }
+.animate-scale-in   { animation: scale-in 0.2s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.animate-slide-right { animation: slide-in-right 0.25s cubic-bezier(0.16, 1, 0.3, 1) both; }
+
+/* Staggered children */
+.stagger-children > * { animation: fade-up 0.35s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.stagger-children > *:nth-child(1) { animation-delay: 0ms; }
+.stagger-children > *:nth-child(2) { animation-delay: 40ms; }
+.stagger-children > *:nth-child(3) { animation-delay: 80ms; }
+.stagger-children > *:nth-child(4) { animation-delay: 120ms; }
+.stagger-children > *:nth-child(5) { animation-delay: 160ms; }
+.stagger-children > *:nth-child(6) { animation-delay: 200ms; }
+.stagger-children > *:nth-child(7) { animation-delay: 240ms; }
+.stagger-children > *:nth-child(8) { animation-delay: 280ms; }
+
+/* ─── Card styles ─────────────────────────────────────────────────────────── */
+.card-hover {
+  @apply rounded-xl border bg-card transition-all duration-200;
+}
+.card-hover:hover {
+  box-shadow: 0 1px 3px rgba(0,0,0,0.05), 0 4px 12px -2px rgba(0,0,0,0.06);
+  transform: translateY(-1px);
+}
+
+.card-stat {
+  @apply rounded-xl border bg-card p-5 flex flex-col gap-3;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+  transition: box-shadow 0.2s, transform 0.2s;
+}
+.card-stat:hover {
+  box-shadow: 0 1px 3px rgba(0,0,0,0.05), 0 6px 16px -4px rgba(0,0,0,0.08);
+  transform: translateY(-1px);
+}
+
+/* ─── Status badges ───────────────────────────────────────────────────────── */
+.badge {
+  @apply inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-[11px] font-semibold;
+}
+.badge-green  { @apply bg-green-50 text-green-700 dark:bg-green-950/50 dark:text-green-400; }
+.badge-yellow { @apply bg-yellow-50 text-yellow-700 dark:bg-yellow-950/50 dark:text-yellow-400; }
+.badge-red    { @apply bg-red-50 text-red-700 dark:bg-red-950/50 dark:text-red-400; }
+.badge-blue   { @apply bg-blue-50 text-blue-700 dark:bg-blue-950/50 dark:text-blue-400; }
+.badge-purple { @apply bg-purple-50 text-purple-700 dark:bg-purple-950/50 dark:text-purple-400; }
+.badge-gray   { @apply bg-gray-100 text-gray-600 dark:bg-gray-800 dark:text-gray-300; }
+.badge-orange { @apply bg-orange-50 text-orange-700 dark:bg-orange-950/50 dark:text-orange-400; }
+
+/* ─── Table ───────────────────────────────────────────────────────────────── */
+.table-row-hover {
+  @apply transition-colors duration-100 hover:bg-muted/40;
+}
+
+/* ─── Input focus ─────────────────────────────────────────────────────────── */
+.input-base {
+  @apply rounded-lg border bg-background px-3 py-2 text-sm transition-all duration-150
+         placeholder:text-muted-foreground/50
+         focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary/40;
+}
+
+/* ─── Shimmer loading ─────────────────────────────────────────────────────── */
+.shimmer {
+  background: linear-gradient(90deg, hsl(var(--muted)) 25%, hsl(var(--border)) 50%, hsl(var(--muted)) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+/* ─── Glass ───────────────────────────────────────────────────────────────── */
+.glass { @apply backdrop-blur-xl bg-background/80 border border-border/60; }
+
+/* ─── Dot separator ───────────────────────────────────────────────────────── */
+.dot-sep::before { content: "·"; @apply mx-1.5 text-muted-foreground/40; }
